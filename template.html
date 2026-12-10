@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Challenge Triple A</title>
+
+    <link rel="stylesheet" href="template.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+    <header>
+        <h1>Challenge Triple A</h1>
+        <p>Dernière actualisation : <span id="timestamp"></span></p>
+    </header>
+
+    <main>
+
+        <!-- PROGRESSION HTML -->
+        <section class="progress-card">
+            <h2>Progression de ma réalisation HTML</h2>
+
+            <h3 id="pourcentage">100 %</h3>
+
+            <progress id="barre" value="100" max="100"></progress>
+
+            <p id="statut-progression">6 étapes terminées sur 6</p>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Structure HTML
+            </label>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Sections HTML
+            </label>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Variables
+            </label>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Identifiants
+            </label>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Organisation
+            </label>
+
+            <label>
+                <input type="checkbox" class="tache">
+                Vérification finale
+            </label>
+        </section>
+
+
+        <!-- INFORMATIONS GÉNÉRALES -->
+        <section>
+            <h2>Informations générales</h2>
+
+            <p>Nom : {nom}</p>
+            <p>Prénom : {prenom}</p>
+            <p>Âge : {age}</p>
+        </section>
+
+
+        <!-- ÉTAT DU SYSTÈME -->
+        <section>
+            <h2>État du système</h2>
+
+            <p>{statut}</p>
+        </section>
+
+
+        <!-- DÉTAILS DU SYSTÈME -->
+        <section>
+            <h2>Détails du système</h2>
+
+            <p>Nom de l'ordinateur : {hostname}</p>
+            <p>Système d'exploitation : {os}</p>
+            <p>Temps de fonctionnement : {uptime}</p>
+            <p>Utilisateurs : {users}</p>
+        </section>
+
+
+        <!-- PROCESSEUR -->
+        <section>
+            <h2>Processeur (CPU)</h2>
+
+            <p>Nombre de cœurs : {cores}</p>
+            <p>Fréquence : {frequency}</p>
+            <p>Utilisation : {cpu_usage}</p>
+        </section>
+
+
+        <!-- MÉMOIRE RAM -->
+        <section>
+            <h2>Mémoire RAM</h2>
+
+            <p>Total : {ram_total}</p>
+            <p>Utilisée : {ram_used}</p>
+            <p>Pourcentage : {ram_percent}</p>
+
+            <progress id="ram-progress" value="0" max="100"></progress>
+        </section>
+
+
+        <!-- RÉSEAU -->
+        <section>
+            <h2>Réseau</h2>
+
+            <p>Adresse IP : {ip}</p>
+        </section>
+
+
+        <!-- PROCESSUS -->
+        <section>
+            <h2>Top 3 des processus</h2>
+
+            <div id="process-list">
+                {process_list}
+            </div>
+        </section>
+
+
+        <!-- STATISTIQUES DES FICHIERS -->
+        <section>
+            <h2>Statistiques des fichiers</h2>
+
+            <p>Total : {file_total}</p>
+            <p>Python : {file_python}</p>
+            <p>HTML : {file_html}</p>
+            <p>CSS : {file_css}</p>
+            <p>Autres : {file_other}</p>
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>Généré par Python</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // AFFICHER LA DATE ET L'HEURE
+        function actualiserHeure() {
+
+            const maintenant = new Date();
+
+            document.getElementById("timestamp").textContent =
+                maintenant.toLocaleString("fr-FR");
+
+        }
+
+        actualiserHeure();
+
+
+        // CALCULER LA PROGRESSION HTML
+        const taches = document.querySelectorAll(".tache");
+
+        taches.forEach(function(tache) {
+
+            tache.addEventListener("change", function() {
+
+                const terminees =
+                    document.querySelectorAll(".tache:checked").length;
+
+                const progression = Math.round(terminees / 6 * 100);
+
+                document.getElementById("barre").value = progression;
+
+                document.getElementById("pourcentage").textContent =
+                    progression + " %";
+
+                document.getElementById("statut-progression").textContent =
+                    terminees + " étape(s) terminée(s) sur 6";
+
+                if (progression === 100) {
+
+                    document.getElementById("statut-progression").textContent =
+                        "Travail terminé !";
+
+                }
+
+            });
+
+        });
+
+
+        // ACTUALISER LA PAGE AU RETOUR SUR L'ONGLET
+        let dejaVisible = true;
+
+        document.addEventListener("visibilitychange", function() {
+
+            if (document.visibilityState === "hidden") {
+                dejaVisible = false;
+            }
+
+            if (document.visibilityState === "visible" && !dejaVisible) {
+                dejaVisible = true;
+                location.reload();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+
+
