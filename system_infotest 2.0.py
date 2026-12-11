@@ -4,7 +4,7 @@ import psutil
 import socket
 import subprocess
 from datetime import timedelta, datetime
-from flask import Flask, render_template_string, request
+from flask import Flask, render_template_string
 
 # Initialisation de l'application Flask
 app = Flask(__name__)
@@ -13,11 +13,11 @@ app = Flask(__name__)
 # --- TES FONCTIONS DE MONITORING ---
 
 def cpu():
-    threads = os.cpu_count()
-    freq_info = psutil.cpu_freq()
-    freq_cpu = round(freq_info.current, 2) if freq_info else "N/A"
-    pourcent_use = psutil.cpu_percent(interval=0.5)
-    return threads, freq_cpu, pourcent_use
+    threads=os.cpu_count()
+    freq_cpu=psutil.cpu_freq()
+    pourcent_use=psutil.cpu_percent()
+    print(f'nombre de threads : {threads} \n frequence : {freq_cpu} \n % usage : {pourcent_use}')
+    return threads,freq_cpu,pourcent_use
 
 
 def ram():
@@ -52,12 +52,12 @@ def adresse_ip():
     return ip
 
 
-def demarage():
+def  demarage():
     with open("/proc/uptime") as f:
         secondes = int(float(f.read().split()[0]))
-    uptime_delta = timedelta(seconds=secondes)
-    demarrage = datetime.now() - uptime_delta
-    return demarrage.strftime("%Y-%m-%d %H:%M:%S")
+    uptime = timedelta(seconds=secondes)
+    demarrage = datetime.now() - uptime
+    return demarrage
 
 
 def uptime():
@@ -106,114 +106,6 @@ def analyse_compte_fichier(dossier):
 
     return total, total_py, total_jpeg, total_txt, total_pdf, pc_py, pc_jpeg, pc_txt, pc_pdf
 
-
-# --- GABARITS HTML ---
-
-HTML_ACCUEIL = """
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Monitoring Système - {{ machine }}</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 40px; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        h1 { color: #2c3e50; }
-        h2 { color: #2980b9; margin-top: 0; }
-        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; }
-        a.btn { display: inline-block; background: #2980b9; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
-    </style>
-</head>
-<body>
-    <h1>Tableau de bord : {{ machine }} ({{ os_name }})</h1>
-    <a class="btn" href="/fichiers">Aller à l'analyse des fichiers</a>
-
-    <div class="card">
-        <h2>Réseau & Système</h2>
-        <p><strong>Adresse IP :</strong> {{ ip }}</p>
-        <p><strong>Utilisateurs connectés :</strong> {{ nb_users }}</p>
-        <p><strong>Démarrage :</strong> {{ boot_time }} (Uptime : {{ uptime_sec }} secondes)</p>
-    </div>
-
-    <div class="card">
-        <h2>Processeur (CPU)</h2>
-        <p><strong>Threads :</strong> {{ threads }} | <strong>Fréquence :</strong> {{ freq }} MHz | <strong>Utilisation :</strong> {{ cpu_pct }} %</p>
-    </div>
-
-    <div class="card">
-        <h2>Mémoire (RAM)</h2>
-        <p><strong>Utilisée :</strong> {{ ram_used }} Go / {{ ram_total }} Go ({{ ram_pct }} %)</p>
-    </div>
-
-    <div class="card">
-        <h2>5 derniers processus</h2>
-        <pre>{{ processes }}</pre>
-    </div>
-</body>
-</html>
-"""
-
-HTML_FICHIERS = """
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Analyse des fichiers</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 40px; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        h1 { color: #2c3e50; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
-        th { background: #2980b9; color: white; }
-        a.btn { display: inline-block; background: #7f8c8d; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
-        input[type="text"] { padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
-        button { padding: 8px 15px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Analyse des fichiers</h1>
-    <a class="btn" href="/">Retour au tableau de bord</a>
-
-    <div class="card">
-        <form method="get" action="/fichiers">
-            <label><strong>Dossier à analyser :</strong></label>
-            <input type="text" name="dossier" value="{{ dossier }}">
-            <button type="submit">Analyser</button>
-        </form>
-        <p><strong>Total de fichiers trouvés :</strong> {{ total }}</p>
-
-        <table>
-            <tr>
-                <th>Type de fichier</th>
-                <th>Nombre</th>
-                <th>Pourcentage</th>
-            </tr>
-            <tr>
-                <td>Python (.py)</td>
-                <td>{{ total_py }}</td>
-                <td>{{ pc_py }} %</td>
-            </tr>
-            <tr>
-                <td>Images (.jpeg / .jpg)</td>
-                <td>{{ total_jpeg }}</td>
-                <td>{{ pc_jpeg }} %</td>
-            </tr>
-            <tr>
-                <td>Texte (.txt)</td>
-                <td>{{ total_txt }}</td>
-                <td>{{ pc_txt }} %</td>
-            </tr>
-            <tr>
-                <td>PDF (.pdf)</td>
-                <td>{{ total_pdf }}</td>
-                <td>{{ pc_pdf }} %</td>
-            </tr>
-        </table>
-    </div>
-</body>
-</html>
-"""
 
 
 # --- ROUTES FLASK ---
