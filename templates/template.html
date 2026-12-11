@@ -67,9 +67,9 @@
         <section>
             <h2>Informations générales</h2>
 
-            <p>Nom : {nom}</p>
-            <p>Prénom : {prenom}</p>
-            <p>Âge : {age}</p>
+            <p>Nom : {{%name_machine}}</p>
+            <p>nombre de Utilisateurs : {{%numb_user}}</p>
+            <p></p>
         </section>
 
 
@@ -77,7 +77,7 @@
         <section>
             <h2>État du système</h2>
 
-            <p>{statut}</p>
+            <p>ON</p>
         </section>
 
 
@@ -85,10 +85,10 @@
         <section>
             <h2>Détails du système</h2>
 
-            <p>Nom de l'ordinateur : {hostname}</p>
-            <p>Système d'exploitation : {os}</p>
-            <p>Temps de fonctionnement : {uptime}</p>
-            <p>Utilisateurs : {users}</p>
+            <p>Nom de l'ordinateur : {{%name_machine}}</p>
+            <p>Système d'exploitation : {{%name_os}}</p>
+            <p>Temps de fonctionnement : {{%uptime}}</p>
+            <p>Utilisateurs : {{%numb_user}}</p>
         </section>
 
 
@@ -96,9 +96,9 @@
         <section>
             <h2>Processeur (CPU)</h2>
 
-            <p>Nombre de cœurs : {cores}</p>
-            <p>Fréquence : {frequency}</p>
-            <p>Utilisation : {cpu_usage}</p>
+            <p>Nombre de cœurs : {{%threads}}</p>
+            <p>Fréquence : {{freq_cpu}}</p>
+            <p>Utilisation : {{%pourcent_use}}</p>
         </section>
 
 
@@ -106,9 +106,9 @@
         <section>
             <h2>Mémoire RAM</h2>
 
-            <p>Total : {ram_total}</p>
-            <p>Utilisée : {ram_used}</p>
-            <p>Pourcentage : {ram_percent}</p>
+            <p>Total : {{%ram_total}}</p>
+            <p>Utilisée : {{%ram_usage}}</p>
+            <p>Pourcentage : {{%pourcent_ram_use}}</p>
 
             <progress id="ram-progress" value="0" max="100"></progress>
         </section>
@@ -118,7 +118,7 @@
         <section>
             <h2>Réseau</h2>
 
-            <p>Adresse IP : {ip}</p>
+            <p>Adresse IP : {{%ip}}</p>
         </section>
 
 
@@ -127,7 +127,12 @@
             <h2>Top 3 des processus</h2>
 
             <div id="process-list">
-                {process_list}
+                <li>
+                    {{%top3_cpu}}
+                </li>
+                <li>
+                    {{%top3_ram}}
+                </li>
             </div>
         </section>
 
@@ -136,11 +141,11 @@
         <section>
             <h2>Statistiques des fichiers</h2>
 
-            <p>Total : {file_total}</p>
-            <p>Python : {file_python}</p>
-            <p>HTML : {file_html}</p>
-            <p>CSS : {file_css}</p>
-            <p>Autres : {file_other}</p>
+            <p>Total : {{%total}}</p>
+            <p>.Python : {{%total_py}} , pourcentage : {{%pc_py}}</p>
+            <p>.Txt : {{%total_txt}} , pourcentage : {{%pc_txt}} </p>
+            <p>.Jpeg : {{%total_jpeg}} , pourcentage : {{%pc_jpeg}}</p>
+            <p>.Pdf : {{%total_pdf}}  , pourcentage : {{%pc_pdf}}</p>
         </section>
 
     </main>
